@@ -1,0 +1,94 @@
+/* Bike Container - full screen overlay */
+.bike-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 250px;
+  height: 250px;
+  animation: spinCircle 4s linear forwards;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Bike Emoji */
+.bike {
+  font-size: 3rem;
+  position: absolute;
+  animation: rideAround 4s linear forwards;
+}
+
+/* Smoke / Success Message */
+.smoke-text {
+  position: absolute;
+  bottom: -40px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  opacity: 0;
+  animation: fadeInSmoke 2s ease-in-out 2s forwards;
+}
+
+/* 🔄 Circle Path */
+@keyframes rideAround {
+  0% {
+    transform: rotate(0deg) translateX(120px) rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg) translateX(120px) rotate(-360deg);
+  }
+}
+
+/* Container rotation for smooth circle */
+@keyframes spinCircle {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Smoke appear */
+@keyframes fadeInSmoke {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(-10px); }
+}
+/* ContactSection.css - Mirror Glass Intro */
+.contact-intro {
+  background: rgba(255, 255, 255, 0.1); /* light frosted glass */
+  backdrop-filter: blur(8px);
+  border-radius: 16px;
+  border: 1px solid rgba(76, 175, 80, 0.3);
+  padding: 3rem 2rem;
+  margin-bottom: 3rem;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  animation: fadeInUp 1s forwards;
+}
+
+.contact-intro h2 {
+  color: #f0aff2;
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+
+.contact-intro p {
+  color: #fff;
+  margin-bottom: 1rem;
+  line-height: 1.6;
+  font-size: 1.1rem;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+  .contact-intro {
+    padding: 2rem 1rem;
+  }
+
+  .contact-intro h2 {
+    font-size: 2rem;
+  }
+
+  .contact-intro p {
+    font-size: 1rem;
+  }
+}
